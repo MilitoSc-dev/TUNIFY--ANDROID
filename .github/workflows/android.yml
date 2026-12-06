@@ -27,17 +27,19 @@ jobs:
       - name: Instalar dependencias
         run: npm install
 
-      - name: Verificar archivos web
+      - name: Preparar logo
         run: |
-          ls -la
-          ls -la www
-          test -f www/index.html
+          mkdir -p assets
+          cp Tunify-logo.png assets/icon.png
 
       - name: Preparar Android
         run: |
           rm -rf android
           npx cap add android
           npx cap sync android
+
+      - name: Generar iconos
+        run: npx capacitor-assets generate --android
 
       - name: Compilar APK
         run: |
