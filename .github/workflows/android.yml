@@ -38,8 +38,34 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Generar iconos
-        run: npx capacitor-assets generate --android
+      - name: Configurar firma permanente
+        env:
+          TUNIFY_KEY: ${{ secrets.TUNIFY_KEY }}
+          STORE_PASSWORD: ${{ secrets.TUNIFY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.TUNIFY_KEY_PASSWORD }}
+        run: |
+          echo "$TUNIFY_KEY" | base64 --decode > android/app/tunify-release.jks
+          cat >> android/app/build.gradle <<'EOF'
+
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file("tunify-release.jks")
+                      storePassword System.getenv("STORE_PASSWORD")
+                      keyAlias "tunify"
+                      keyPassword System.getenv("KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  debug {
+                      signingConfig signingConfigs.release
+                  }
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          EOF
 
       - name: Compilar APK
         run: |
