@@ -1,0 +1,11 @@
+{
+  "appId": "com.militosc.tunify",
+  "appName": "TUNIFY",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "MediaSession": {
+      "foregroundService": "always"
+    }
+  }
+}
