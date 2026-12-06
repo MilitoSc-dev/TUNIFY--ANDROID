@@ -1,3 +1,4 @@
+
 name: Build TUNIFY APK
 
 on:
@@ -26,10 +27,16 @@ jobs:
       - name: Instalar dependencias
         run: npm install
 
+      - name: Verificar archivos web
+        run: |
+          ls -la
+          ls -la www
+          test -f www/index.html
+
       - name: Preparar Android
         run: |
-          npx cap add android || true
-          mkdir -p android/app/src/main/assets
+          rm -rf android
+          npx cap add android
           npx cap sync android
 
       - name: Compilar APK
@@ -43,3 +50,4 @@ jobs:
         with:
           name: TUNIFY-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          
