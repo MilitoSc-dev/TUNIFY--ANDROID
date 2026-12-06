@@ -67,11 +67,16 @@ jobs:
           }
           EOF
 
+      
       - name: Compilar APK
+        env:
+          STORE_PASSWORD: ${{ secrets.TUNIFY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.TUNIFY_KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
