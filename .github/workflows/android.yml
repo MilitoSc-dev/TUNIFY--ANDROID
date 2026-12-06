@@ -30,7 +30,7 @@ jobs:
       - name: Preparar logo
         run: |
           mkdir -p assets
-          cp Tunify-logo.png assets/icon.png
+          cp icon.png assets/icon.png
 
       - name: Preparar Android
         run: |
